@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ping Tool - Vulnerable Web Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        a {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #45a049;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ping Tool</h1>
+    <p>This page is vulnerable to Command Injection attacks.</p>
+    
+    <div class="card">
+        <h2>Ping a Host</h2>
+        <form action="/ping" method="post">
+            <label for="hostname">Hostname or IP Address:</label>
+            <input type="text" id="hostname" name="hostname" placeholder="Enter hostname (e.g., google.com)">
+            <button type="submit">Ping</button>
+        </form>
+    </div>
+    
+    <div class="card">
+        <h2>Results</h2>
+        {% if output %}
+            <pre>{{ output }}</pre>
+        {% else %}
+            <p>No results yet. Enter a hostname to ping.</p>
+        {% endif %}
+    </div>
+    
+    <a href="/">Back to Home</a>
+</body>
+</html>

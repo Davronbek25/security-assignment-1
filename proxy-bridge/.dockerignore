@@ -1,0 +1,4 @@
+# .dockerignore for proxy-bridge
+# Exclude local node_modules to prevent conflicts with container installation
+node_modules
+npm-debug.log

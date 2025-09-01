@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerable Web Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        a {
+            display: inline-block;
+            margin: 10px 0;
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Vulnerable Web Application</h1>
+    <p>This web application contains several vulnerabilities for demonstration purposes.</p>
+    
+    <div class="card">
+        <h2>SQL Injection Vulnerability</h2>
+        <p>Try to access user information by exploiting SQL injection:</p>
+        <form action="/users" method="get">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter username">
+            <button type="submit">Search</button>
+        </form>
+        <p><em>Hint: Try using <code>' OR '1'='1</code> to retrieve all users.</em></p>
+    </div>
+    
+    <div class="card">
+        <h2>Cross-Site Scripting (XSS) Vulnerability</h2>
+        <p>The comments section is vulnerable to XSS attacks:</p>
+        <a href="/comments">Go to Comments</a>
+        <p><em>Hint: Try posting a comment with <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></em></p>
+    </div>
+    
+    <div class="card">
+        <h2>Command Injection Vulnerability</h2>
+        <p>The ping tool is vulnerable to command injection:</p>
+        <a href="/ping">Go to Ping Tool</a>
+        <p><em>Hint: Try entering <code>google.com; ls -la</code> to execute additional commands.</em></p>
+    </div>
+</body>
+</html>

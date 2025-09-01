@@ -1,0 +1,61 @@
+version: '3'
+
+services:
+  web-server:
+    build:
+      context: ./web-server
+    container_name: web-server
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./web-server:/app
+      # Exclude node_modules from volume mount
+      - /app/node_modules
+    networks:
+      - security-network
+    restart: unless-stopped
+
+  proxy-bridge:
+    build:
+      context: ./proxy-bridge
+    container_name: proxy-bridge
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./proxy-bridge:/app
+      # Exclude node_modules from volume mount
+      - /app/node_modules
+    environment:
+      - PORT=8080
+      - TARGET=http://web-server:5000
+      - ENABLE_SQL_INJECTION_FILTER=true
+      - ENABLE_XSS_FILTER=true
+      - ENABLE_COMMAND_INJECTION_FILTER=true
+    depends_on:
+      - web-server
+    networks:
+      - security-network
+    restart: unless-stopped
+
+  attacker:
+    build:
+      context: ./attacker
+    container_name: attacker
+    volumes:
+      - ./attacker:/app
+    environment:
+      - TARGET_HOST=proxy-bridge
+      - TARGET_PORT=8080
+      - DIRECT_HOST=web-server
+      - DIRECT_PORT=5000
+    depends_on:
+      - web-server
+      - proxy-bridge
+    networks:
+      - security-network
+    stdin_open: true
+    tty: true
+
+networks:
+  security-network:
+    driver: bridge
